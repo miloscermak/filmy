@@ -1,11 +1,12 @@
 # Kde to dávají?
 
-Webová aplikace, která zjišťuje, kde se dá v Česku dívat na konkrétní film — na kterých streamovacích platformách (předplatné, zdarma, půjčení, koupě), případně jestli běží v kinech.
+Webová aplikace, která zjišťuje, kde se dá v Česku dívat na konkrétní film nebo seriál — na kterých streamovacích platformách (předplatné, zdarma, půjčení, koupě), případně jestli film běží v kinech.
 
 ## Jak to funguje
 
-- **index.html** — celá aplikace v jednom souboru (HTML + CSS + vanilla JS, bez frameworků). Uživatel zadá název filmu, vybere správný titul z výsledků a uvidí dostupnost v ČR.
-- **netlify/functions/tmdb.mjs** — Netlify Function na adrese `/api/tmdb`. Proxy na TMDB API, aby API klíč nebyl vidět v prohlížeči. Povoluje jen konkrétní cesty (search, detail filmu, watch/providers, release_dates). Odpovědi cachuje na hodinu.
+- **index.html** — celá aplikace v jednom souboru (HTML + CSS + vanilla JS, bez frameworků). Uživatel zadá název, vybere správný titul z výsledků (multi-search vrací filmy i seriály, každý kandidát má štítek Film/Seriál) a uvidí dostupnost v ČR. Detail seriálu ukazuje roky vysílání, sezóny, status, síť a případně datum dalšího dílu.
+- **netlify/functions/tmdb.mjs** — Netlify Function na adrese `/api/tmdb`. Proxy na TMDB API, aby API klíč nebyl vidět v prohlížeči. Povoluje jen konkrétní cesty (search, detail filmu/seriálu, watch/providers, release_dates). Odpovědi cachuje na hodinu.
+- **zadani-rozsireni-serialy.md** — zadání seriálového rozšíření; fáze 2 (dostupnost po sezónách) zatím není implementovaná.
 - **netlify.toml** — konfigurace Netlify (publish `.`, functions v `netlify/functions`).
 
 ## Zdroje dat

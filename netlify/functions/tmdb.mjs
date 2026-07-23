@@ -2,7 +2,7 @@
 // Klíč se bere z env proměnné TMDB_API_KEY (nastavte v Netlify → Site settings → Environment variables).
 // Funguje s v3 klíčem i v4 Read Access Tokenem.
 
-const ALLOWED = /^\/(configuration|search\/movie|movie\/\d+(\/watch\/providers|\/release_dates)?)$/;
+const ALLOWED = /^\/(configuration|search\/(movie|multi)|movie\/\d+(\/watch\/providers|\/release_dates)?|tv\/\d+(\/watch\/providers)?)$/;
 
 export default async (req) => {
   const url = new URL(req.url);
