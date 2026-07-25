@@ -278,6 +278,17 @@
   .extlinks { margin-top: 16px; font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
   .extlinks a { color: var(--cobalt); font-weight: 500; }
 
+  /* poctivá poznámka: zdroj dat (JustWatch) nepodchytí všechny české služby, hlavně Oneplay */
+  .datanote {
+    margin-top: 16px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  .datanote strong { color: var(--ink); }
+
   footer {
     margin-top: 48px;
     font-size: 12.5px;
@@ -522,12 +533,15 @@
     html += '<div class="extlinks">';
     if (cz && cz.link) {
       html += '<a href="' + esc(cz.link) + '" target="_blank" rel="noopener">Detail na JustWatch ↗</a>';
+    } else {
+      html += jwSearchLink(movie.title);
     }
     html += '<a href="https://www.csfd.cz/hledat/?q=' + encodeURIComponent(movie.title) + '" target="_blank" rel="noopener">Hledat na ČSFD ↗</a>';
     if (!inCinemas) {
       html += '<a href="https://www.kinobox.cz/hledat?q=' + encodeURIComponent(movie.title) + '" target="_blank" rel="noopener">Hledat na Kinoboxu ↗</a>';
     }
     html += "</div>";
+    html += DATA_NOTE;
 
     html += '<div style="margin-top:20px"><button class="ghost" id="backbtn">← Zpět na výsledky</button></div>';
     html += "</div></div>";
@@ -553,6 +567,18 @@
     });
     return html;
   }
+
+  // Vyhledávací odkaz na JustWatch — cesta /cz/vyhledání má diakritiku, proto percent-encoded
+  function jwSearchLink(title) {
+    return '<a href="https://www.justwatch.com/cz/vyhled%C3%A1n%C3%AD?q=' +
+      encodeURIComponent(title) + '" target="_blank" rel="noopener">Hledat na JustWatch ↗</a>';
+  }
+
+  // Poctivá poznámka o slepé skvrně dat: JustWatch neposílá do TMDB všechny české služby, hlavně Oneplay
+  var DATA_NOTE =
+    '<p class="datanote">Data o dostupnosti dodává JustWatch a nemusí podchytit všechny české služby — ' +
+    'například <strong>Oneplay</strong> (dřív Voyo) v nich zatím chybí. ' +
+    'Pokud tu titul nevidíte, ověřte ho přímo na JustWatch.</p>';
 
   function wireBack(box) {
     $("backbtn").addEventListener("click", function () {
@@ -644,9 +670,12 @@
     html += '<div class="extlinks">';
     if (cz && cz.link) {
       html += '<a href="' + esc(cz.link) + '" target="_blank" rel="noopener">Detail na JustWatch ↗</a>';
+    } else {
+      html += jwSearchLink(show.name);
     }
     html += '<a href="https://www.csfd.cz/hledat/?q=' + encodeURIComponent(show.name) + '" target="_blank" rel="noopener">Hledat na ČSFD ↗</a>';
     html += "</div>";
+    html += DATA_NOTE;
 
     html += '<div style="margin-top:20px"><button class="ghost" id="backbtn">← Zpět na výsledky</button></div>';
     html += "</div></div>";
