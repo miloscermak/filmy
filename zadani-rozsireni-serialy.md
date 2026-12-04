@@ -1,5 +1,7 @@
 # Zadání: Rozšíření aplikace „Kde to dávají?" o seriály (TV shows)
 
+Jde o původní zadání. Obě fáze jsou hotové, aktuální strukturu a chování popisuje [CLAUDE.md](CLAUDE.md).
+
 ## Kontext projektu
 
 Aplikace „Kde to dávají?" je statická webová aplikace nasazená na Netlify, která zjišťuje dostupnost filmů v České republice. Uživatel zadá název, z nabídky podobných titulů vybere ten správný a aplikace zobrazí, na kterých platformách je titul v ČR dostupný (předplatné / zdarma / půjčení / koupě), případně upozorní, že film pravděpodobně běží v kinech.
