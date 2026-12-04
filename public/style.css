@@ -1,0 +1,299 @@
+:root {
+  --paper: #EDEFF2;
+  --ink: #1A1C2E;
+  --cobalt: #2743C7;
+  --tomato: #E23D28;
+  --stub: #FFFFFF;
+  --muted: #646880;
+  --accent-text: #B52C1B;
+  --line: #C9CCD8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+
+/* ---------- Záhlaví ---------- */
+header { margin-bottom: 40px; }
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin-bottom: 10px;
+}
+h1 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 8vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+h1 .q { color: var(--tomato); }
+.lede { margin-top: 14px; max-width: 52ch; color: var(--muted); }
+
+/* ---------- Hledání ---------- */
+.searchrow { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.searchrow input {
+  flex: 1 1 280px;
+  min-width: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 17px;
+  padding: 13px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--stub);
+  color: var(--ink);
+}
+input:focus, button:focus-visible, a:focus-visible, [tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+button {
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--accent-text);
+  color: #fff;
+  cursor: pointer;
+}
+.searchrow button:hover { background: #9F2515; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.ghost { background: var(--stub); color: var(--ink); font-weight: 500; padding: 8px 14px; font-size: 13.5px; }
+button.ghost:hover { background: var(--paper); }
+.back-btn { margin-top: 20px; }
+
+.statusline {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 22px;
+  margin: 6px 2px 20px;
+}
+
+/* ---------- Výsledky hledání ---------- */
+.section-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--cobalt);
+  margin: 26px 0 12px;
+}
+.candidates { display: flex; flex-direction: column; gap: 10px; }
+.candidate {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--stub);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--ink);
+}
+.candidate:hover { border-color: var(--ink); }
+.c-text, .t-text { min-width: 0; overflow-wrap: anywhere; }
+.c-title, .c-orig, .c-meta { display: block; }
+.candidate img, .candidate .noposter {
+  width: 56px; height: 84px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--paper);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.candidate .c-title { font-weight: 600; font-size: 16px; }
+.candidate .c-orig { color: var(--muted); font-size: 13.5px; }
+.candidate .c-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: var(--cobalt);
+  margin: 2px 0 4px;
+}
+/* štítek typu titulu — film vs. seriál (důležité u titulů, které existují v obou podobách) */
+.c-badge {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-right: 6px;
+}
+.c-badge.movie { color: var(--cobalt); }
+.c-badge.tv { color: var(--accent-text); }
+.candidate .c-overview {
+  font-size: 13.5px; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ---------- Detail titulu ---------- */
+.ticket {
+  background: var(--stub);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  margin-top: 26px;
+  overflow: hidden;
+  position: relative;
+}
+.ticket-head { display: flex; gap: 18px; padding: 22px; }
+.ticket-head img, .ticket-head .noposter {
+  width: 110px; height: 165px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--paper);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+}
+.ticket-head h2 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.t-orig { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+.t-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--cobalt);
+  margin: 8px 0 10px;
+}
+.t-overview { font-size: 14.5px; color: var(--ink); }
+
+/* Perforované dělítko */
+.perf {
+  position: relative;
+  border-top: 2px dashed var(--line);
+}
+.perf::before, .perf::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.perf::before { left: -14px; border-right-color: transparent; }
+.perf::after { right: -14px; border-left-color: transparent; }
+
+.ticket-body { padding: 22px; }
+.avail-group { margin-bottom: 20px; }
+.avail-group:last-child { margin-bottom: 0; }
+.avail-group h3 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.providers { display: flex; flex-wrap: wrap; gap: 10px; }
+.provider {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 12px 7px 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.provider, .s-name, .s-list { min-width: 0; overflow-wrap: anywhere; }
+.provider img { width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0; }
+
+.notice {
+  background: var(--paper);
+  border-left: 4px solid var(--tomato);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  margin-bottom: 20px;
+}
+.notice strong { font-family: "Archivo", sans-serif; }
+
+.notice-text {
+  font-size: 15px;
+  color: var(--muted);
+}
+.extlinks { margin-top: 16px; font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+.extlinks a { color: var(--cobalt); font-weight: 500; }
+
+/* dostupnost po sezónách (fáze 2) */
+.seasons:not(:empty) { margin-top: 8px; }
+#seasonstatus:not(:empty) { margin-top: 8px; }
+.ticket-body > .notice-text + section { margin-top: 16px; }
+.season-avail { margin-bottom: 18px; }
+.season-avail:last-child { margin-bottom: 0; }
+.season-avail h3 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.season-rows { display: flex; flex-direction: column; gap: 8px; }
+.season-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 12px 7px 8px;
+}
+.season-row img { width: 26px; height: 26px; border-radius: 6px; flex-shrink: 0; }
+.season-row .s-name { font-size: 14px; font-weight: 500; }
+.season-row .s-list {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-left: auto;
+  text-align: right;
+}
+
+footer {
+  margin-top: 48px;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+footer a { color: var(--muted); }
+
+.credits-logo { display: inline-block; margin-bottom: 6px; }
+.credits-logo img { display: block; width: 48px; height: auto; }
+
+.statusline.is-loading::before {
+  content: "";
+  margin-right: 6px;
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--cobalt);
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

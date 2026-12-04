@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kde to dávají? – filmy a seriály v Česku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Filmy a seriály v Česku</div>
+      <h1>Kde to dávají<span class="q">?</span></h1>
+      <p class="lede">Vyhledejte film nebo seriál a zjistěte, kde ho můžete v Česku vidět.</p>
+    </header>
+
+    <main>
+      <form class="searchrow" id="search" role="search">
+        <input type="search" id="query" aria-label="Název filmu nebo seriálu" placeholder="Např. Vlny, Fargo, Bref…" autocomplete="off" required>
+        <button type="submit">Hledat</button>
+      </form>
+      <div class="statusline" id="status" role="status"></div>
+      <noscript><p>Pro vyhledávání potřebujete zapnutý JavaScript.</p></noscript>
+
+      <section id="results" hidden>
+        <h2 class="section-label">Vyberte titul</h2>
+        <div class="candidates" id="candidates"></div>
+      </section>
+      <div id="detail" hidden></div>
+    </main>
+
+    <footer aria-label="Zdroje dat">
+      <a class="credits-logo" href="https://www.themoviedb.org/" target="_blank" rel="noopener">
+        <img src="tmdb-logo.svg" width="48" height="35" alt="The Movie Database (TMDB)">
+      </a>
+      <p lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <p>Data o dostupnosti poskytuje <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
